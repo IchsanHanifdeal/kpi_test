@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
+}
+
+@theme {
+  --font-inter:      'Inter', sans-serif;
+  --font-onest:      'Onest', sans-serif;
+  --font-quicksand:  'Quicksand', sans-serif;
+}
+
+/* Base */
+*, *::before, *::after {
+    @apply box-border transition-colors duration-150;
+}
+
+body {
+    font-family: var(--font-inter);
+    @apply m-0 p-0 antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-base-300 rounded-full; }
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+img { @apply select-none; }
+
+@layer components {
+    /* Buttons always small */
+    .btn { @apply font-semibold; }
+
+    /* KPI-specific card */
+    .kpi-section {
+        @apply bg-base-100 rounded-2xl border border-base-200 shadow-sm overflow-hidden;
+    }
+
+    .kpi-section-header {
+        @apply px-5 py-4 border-b border-base-200 flex flex-wrap items-center justify-between gap-3;
+    }
+
+    .kpi-section-title {
+        @apply text-sm font-bold text-base-content font-[Onest];
+    }
+
+    .kpi-section-subtitle {
+        @apply text-xs text-base-content/45 mt-0.5;
+    }
+
+    /* Achievement pill */
+    .achieve-pill {
+        @apply inline-flex items-center justify-center text-[11px] font-bold px-2 py-0.5 rounded-full;
+    }
+
+    /* Input label */
+    .input-label {
+        @apply flex flex-col gap-1 w-full;
+        .label { @apply text-xs font-semibold text-base-content/60; }
+        & > input { @apply input input-sm rounded-xl w-full; }
+        .validated { @apply text-error text-xs; }
+    }
+}
